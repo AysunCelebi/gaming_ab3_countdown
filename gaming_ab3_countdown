@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: transparent;
+  }
+  #cd-widget {
+    background: linear-gradient(to bottom, #a8d4f0, #ffffff);
+    border-radius: 8px;
+    padding: 24px 16px;
+    text-align: center;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  #cd-numbers {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .cd-block {
+    min-width: 60px;
+  }
+  .cd-value {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  .cd-label {
+    font-size: 0.8rem;
+    color: #555;
+  }
+  #cd-caption {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    color: #00625e;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div id="cd-widget">
+  <div id="cd-numbers">
+    <div class="cd-block"><div id="cd-days" class="cd-value">--</div><div class="cd-label">days</div></div>
+    <div class="cd-block"><div id="cd-hrs" class="cd-value">--</div><div class="cd-label">hrs</div></div>
+    <div class="cd-block"><div id="cd-min" class="cd-value">--</div><div class="cd-label">min</div></div>
+    <div class="cd-block"><div id="cd-sec" class="cd-value">--</div><div class="cd-label">sec</div></div>
+  </div>
+  <div id="cd-caption">⏱ End Date countdown</div>
+</div>
+
+<script>
+  // Pas de einddatum hieronder aan: (jaar, maand-1, dag, uur, minuut, seconde)
+  // Let op: maand is 0-indexed -> 0=jan, 1=feb ... 9=okt, 11=dec
+  var endDate = new Date(2026, 9, 15, 17, 0, 0).getTime(); // 15 okt 2026, 17:00
+
+  function updateCountdown() {
+    var now = new Date().getTime();
+    var distance = endDate - now;
+    if (distance < 0) distance = 0;
+
+    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    var hrs = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var min = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    var sec = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("cd-days").textContent = days;
+    document.getElementById("cd-hrs").textContent = hrs;
+    document.getElementById("cd-min").textContent = min;
+    document.getElementById("cd-sec").textContent = sec;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
